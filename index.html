@@ -79,8 +79,11 @@ section h2{font-size:clamp(38px,4.8vw,70px);line-height:1.08;letter-spacing:-.01
 .faq details p{padding-bottom:26px}
 footer{background:var(--n);color:var(--c);padding:44px 6%;font-size:13px;line-height:2.1}
 @media(max-width:860px){nav a:not(.btn-n){display:none}.hero,.steps{grid-template-columns:1fr}.hero{gap:56px;padding-top:44px}section{padding:72px 6%}.faq{display:block}.box{padding:44px 22px}}
-.hero{background:linear-gradient(90deg,#111111 42%,transparent 100%),url("foto-portada.jpg") center/cover,#111111}
-@media(max-width:860px){.hero{background:linear-gradient(#111111 35%,transparent 160%),url("foto-portada.jpg") center/cover,#111111}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.hero:before{background:url("foto-portada.jpg") center/cover;animation:zoom 18s ease-in-out infinite alternate}
+.hero:after{background:linear-gradient(90deg,#111111 42%,transparent 100%)}
+@media(max-width:860px){.hero:after{background:linear-gradient(#111111 35%,transparent 160%)}}
 .tres{font:500 clamp(130px,18vw,220px)/1 'Bodoni Moda',Didot,serif;color:#B0714F;text-align:center;margin:0 0 24px}
 .peso{font-family:'Outfit',sans-serif;font-weight:400}
 .fit{background:#111111;color:#EEECE7}
@@ -134,6 +137,40 @@ footer{background:var(--n);color:var(--c);padding:44px 6%;font-size:13px;line-he
 .story{background:#B0714F;color:#111111;text-align:center}
 .story p{font:500 clamp(28px,3.6vw,48px)/1.35 'Bodoni Moda',Didot,serif;max-width:900px;margin:0 auto}
 .hero .copy h1{font-size:clamp(36px,4.2vw,64px)}
+/* movimiento */
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.18) translate(-3%,-2%)}}
+@keyframes sube{from{opacity:0;transform:translateY(34px)}}
+@keyframes flota{50%{translate:0 -12px}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+@keyframes late{0%,70%{box-shadow:0 0 0 0 rgba(176,113,79,.8)}100%{box-shadow:0 0 0 16px rgba(176,113,79,0)}}
+.hero h1{animation:sube .8s .1s ease-out backwards}
+.hero h1 span{animation:sube .8s .45s ease-out backwards}
+.hero .copy>.btn{animation:sube .7s .8s ease-out backwards,late 2.6s 2s infinite}
+.hero .sub{animation:sube .7s 1s ease-out backwards}
+.demo{animation:sube 1s .6s ease-out backwards}
+.phone{animation:flota 6s ease-in-out infinite}
+.ig .tiles i{animation:pop .5s ease-out backwards}
+.ig .hl>div{animation:pop .45s ease-out backwards}
+.ig .tiles i:nth-child(2),.ig .hl>div:nth-child(2){animation-delay:.09s}
+.ig .tiles i:nth-child(3),.ig .hl>div:nth-child(3){animation-delay:.18s}
+.ig .tiles i:nth-child(4),.ig .hl>div:nth-child(4){animation-delay:.27s}
+.ig .tiles i:nth-child(5){animation-delay:.36s}
+.ig .tiles i:nth-child(6){animation-delay:.45s}
+.btn,.btn-n,.tabs label{transition:translate .25s,background-color .25s,color .25s}
+.btn:hover,.tabs label:hover{translate:0 -3px}
+.btn-n:hover{background:#B0714F;color:#111111}
+.step,.fit .cols>div{transition:translate .3s}
+.step:hover,.fit .cols>div:hover{translate:0 -8px}
+.faq summary{transition:padding .25s,color .25s}
+.faq summary:hover{padding-left:10px;color:#B0714F}
+.faq details[open] p{animation:sube .4s ease-out}
+.fit{overflow:hidden}
+.js .rv{opacity:0;transform:translateY(60px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.2,.7,.2,1),translate .3s}
+.js .rv.izq{transform:translateX(-70px)}
+.js .rv.der{transform:translateX(70px)}
+.js .rv.zoom{transform:scale(.3) rotate(-14deg);transition:opacity .7s,transform 1.1s cubic-bezier(.2,1.5,.4,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -276,5 +313,24 @@ MOTÍN · Creative studio · Santiago, Chile<br>
 hola.motinstudio@gmail.com · WhatsApp +56 9 3001 3641 · Instagram <a href="https://instagram.com/motinstudio.cl" target="_blank" rel="noopener">@motinstudio.cl</a><br>
 © 2026 MOTÍN
 </footer>
+<script>
+(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('js');
+function ver(el,fn,th){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();fn()}},{threshold:th}).observe(el)}
+[['.story p'],['.mates .kicker'],['.mates h2'],['.tres','zoom'],['.mates .intro'],['.offer .kicker'],['.offer h2'],['.box'],['#how .kicker'],['#how h2'],['.step'],['.fit h2'],['.fit .si','izq'],['.fit .no','der'],['.faq .kicker'],['.faq h2'],['.faq details']].forEach(function(r){
+document.querySelectorAll(r[0]).forEach(function(el,i){
+el.classList.add('rv');if(r[1])el.classList.add(r[1]);
+el.style.transitionDelay=(i*(r[0]=='.faq details'?.07:.18))+'s';
+ver(el,function(){el.classList.add('in');setTimeout(function(){el.style.transitionDelay=''},1800)},el.classList.contains('box')?.1:.2)
+})});
+var a=document.getElementById('v-a'),b=document.getElementById('v-b'),t;
+b.checked=true;
+ver(document.querySelector('.phone'),function(){t=setTimeout(function(){a.checked=true},2600)},.4);
+document.querySelector('.tabs').addEventListener('click',function(){clearTimeout(t)});
+a.addEventListener('change',function(){clearTimeout(t)});
+b.addEventListener('change',function(){clearTimeout(t)});
+})();
+</script>
 </body>
 </html>
